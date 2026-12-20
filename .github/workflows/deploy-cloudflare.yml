@@ -30,3 +30,17 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: wrangler pages deploy . --project-name=maimai-id --branch=main
+      - name: Attach custom domain
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -e
+          API="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/maimai-id/domains"
+          DOMAINS="$(curl --fail-with-body --silent --show-error "$API" -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}")"
+          if ! printf '%s' "$DOMAINS" | jq -e '.result[]?.name == "mai.55lar.com"' >/dev/null; then
+            curl --fail-with-body --silent --show-error -X POST "$API" \
+              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              -H 'Content-Type: application/json' \
+              --data '{"name":"mai.55lar.com"}'
+          fi
