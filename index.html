@@ -206,6 +206,59 @@ dialog{border-radius:8px;background:var(--plate);max-width:94vw;width:465px;max-
 @media(max-width:420px){.hero.map-cover{padding:10px 14px 18px}.hero.map-cover .route-title h2{font-size:28px}.hero.map-cover .route-title h2.long{font-size:21px}.hero:not(.map-cover) .copyrow .pair b,.hero:not(.map-cover) .copyrow .copy b{font-size:12.5px}.hero:not(.map-cover) .copyrow .copy span{font-size:11px}.hero:not(.map-cover) .copyrow .pair{padding:4px}.hero:not(.map-cover) .copyrow .pair svg{width:12px}.subline .mono{font-family:var(--mono)}}
 @media(max-width:365px){.hero:not(.map-cover) .copyrow:has(.pair){grid-template-columns:1fr 1fr 1fr}.hero:not(.map-cover) .copyrow .copy,.hero:not(.map-cover) .copyrow .pair{flex-direction:column;gap:3px;padding:5px 4px;min-height:48px}.hero:not(.map-cover) .copyrow .pair span{display:block;font-size:11px}.hero:not(.map-cover) .copyrow .pair svg{display:none}.hero.map-cover .route-title h2.long{font-size:20px}.total b{font-size:23px}.hero.map-cover .copyrow .copy b{font-size:12px}.railmeta{font-size:12px}.routebox .seg button{min-height:36px}}
 .hero .placeholder{width:106px;height:106px;right:6%;top:10%;opacity:.045}.hero:not(.map-cover):not(.withArt){grid-template-columns:minmax(0,1fr)}
+.rail{height:38px;margin:0 auto 1px;background:linear-gradient(to bottom,transparent 18px,color-mix(in srgb,var(--teal) 43%,var(--wash)) 18px,color-mix(in srgb,var(--teal) 43%,var(--wash)) 20px,transparent 20px);overflow:visible}
+.rail:before,.rail:after,.rail i{pointer-events:none;top:50%}
+.rail:after{right:0}
+.rail i{width:5px;height:5px;background:var(--wash);border-width:1px}
+.rail i.halt{width:8px;height:8px;box-shadow:0 0 0 2px var(--wash)}
+.rail .railThumb{position:absolute;top:50%;z-index:3;width:34px;height:34px;margin:0;padding:0;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;background:transparent;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.rail .railThumb:before{content:'';position:absolute;inset:2px 4px;background:color-mix(in srgb,var(--red) 21%,transparent);border-radius:50%;transition:transform .28s cubic-bezier(.33,1,.68,1),opacity .28s cubic-bezier(.33,1,.68,1);opacity:.22;transform:scale(.38);pointer-events:none}
+.rail .railThumb svg{width:27px;height:27px;filter:drop-shadow(0 2px 2px #0002);pointer-events:none;transform:scale(.8);transition:transform .22s cubic-bezier(.22,1,.36,1),filter .24s ease}
+.rail .railThumb .needle{fill:var(--red);stroke:var(--ink);stroke-width:1.25;overflow:visible}
+.rail .railThumb .needleWindow{fill:var(--wash);stroke:none}
+.rail .railThumb .needleClock{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}
+.rail .railThumb:hover:before,.rail .railThumb:focus-visible:before{opacity:.65;transform:scale(.83)}
+.rail .railThumb:focus-visible{outline:2px solid var(--teal);outline-offset:-5px}
+.rail .railThumb.dragging{cursor:grabbing}.rail .railThumb.dragging svg{transform:scale(1.05)}.rail .railThumb.dragging:before{opacity:.7;transform:scale(.86)}
+.rail .railThumb.snap:before{animation:needleSnap .4s cubic-bezier(.33,1,.68,1)}.rail .railThumb.onStop svg{filter:drop-shadow(0 2px 2px #0002) drop-shadow(0 0 3px color-mix(in srgb,var(--red) 75%,transparent))}
+.rail .railThumb.onStop .needle{fill:var(--red)}.rail .railThumb.onStop .needleClock{stroke:var(--wash)}
+@keyframes needleSnap{0%{transform:scale(1.3);opacity:.86}100%{transform:scale(.86);opacity:.65}}
+.rail .railThumb.pulse:after{content:'';position:absolute;left:50%;top:50%;width:11px;height:11px;border:1.5px solid var(--red);border-radius:50%;transform:translate(-50%,-50%);animation:needlePulse .5s cubic-bezier(.33,1,.68,1);pointer-events:none}
+@keyframes needlePulse{from{opacity:.72;width:11px;height:11px}to{opacity:0;width:42px;height:42px}}
+.railctl{display:flex;align-items:center;gap:5px;min-width:0}
+.railctl .icon{width:28px;height:28px;min-height:25px;border:1px solid var(--line);border-radius:4px;color:var(--secondary);background:var(--wash)}
+.railctl .icon svg{width:14px;height:14px}.railctl .railPosition{font:600 12px var(--mono);width:59px;text-align:center;color:var(--teal);white-space:nowrap}
+.railctl .icon:not([disabled]):hover{background:var(--plate);border-color:var(--teal);color:var(--teal)}
+.railreadout{position:relative;display:grid;grid-template-columns:31px minmax(0,1fr) auto;align-items:center;gap:9px;margin-top:12px;padding:9px 10px;border:1px solid var(--line);border-left:2px solid var(--teal);background:var(--plate);border-radius:3px;min-height:50px}
+.railreadout .rthumb{width:29px;height:29px;border-radius:3px;overflow:hidden;display:block;background:none;box-shadow:none;pointer-events:none}
+.railreadout .rthumb img{width:100%;height:100%;object-fit:contain}
+.railreadout .rthumb .badge{width:100%;height:100%}
+.railreadout .rthumb .badge svg{width:19px;height:19px}
+.railreadout .rthumb .thumb,.railreadout .rthumb .thumb.wide,.railreadout .rthumb .badge{width:100%;height:100%;box-shadow:none;border-radius:0}
+.railreadout .rtext{min-width:0;overflow-wrap:anywhere}
+.railreadout .rtext strong{display:block;font-size:14px;line-height:1.45;font-weight:650}
+.railreadout .rtext small{display:block;margin-top:2px;font-size:11px;line-height:1.5;color:var(--muted)}
+.railreadout .rtext b.rt{color:var(--teal);font-weight:600}
+.railreadout .rtext .stop{color:var(--red);font-weight:600}
+.railreadout .rkm{text-align:right;font:600 16px/1.3 var(--mono);white-space:nowrap;color:var(--teal)}
+.railreadout .rkm small{display:block;margin-top:3px;font:11px var(--sans);color:var(--muted)}
+.railreadout.tick .rtext strong{animation:previewTick .2s cubic-bezier(.33,1,.68,1)}
+@keyframes previewTick{from{opacity:.42;transform:translateY(2px)}to{opacity:1;transform:none}}
+.route .railmeta{margin-bottom:10px}.route .rail{margin-bottom:8px}
+.route .seg button{min-height:37px}
+@media(max-width:760px){
+.rail{height:46px;margin:0 auto 4px;background:linear-gradient(to bottom,transparent 22px,color-mix(in srgb,var(--teal) 43%,var(--wash)) 22px,color-mix(in srgb,var(--teal) 43%,var(--wash)) 24px,transparent 24px)}
+.rail .railThumb{width:43px;height:43px}.rail .railThumb svg{width:31px;height:31px}.rail .railThumb:before{inset:1px 1.5px;transform:scale(.38)}
+.railmeta{gap:6px}.railctl{gap:3px}.railctl .railPosition{width:51px;font-size:11.5px}.railctl .icon{width:32px;height:32px;min-width:32px;min-height:32px}
+.railreadout{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;margin-top:10px;padding:8px 9px;min-height:55px}.railreadout .rthumb{width:34px;height:34px}.railreadout .rtext strong{font-size:13px}.railreadout .rtext small{font-size:10.5px}.railreadout .rkm{font-size:15px}.railreadout .rkm small{font-size:10.5px}
+.hero.map-cover .railmeta{margin-bottom:13px}
+}
+@media(max-width:370px){
+.railmeta{gap:3px;font-size:11.5px}.railctl{gap:2px}.railctl .icon{width:30px;min-width:30px;height:30px;min-height:30px}.railctl .railPosition{width:43px;font-size:10.5px}.railreadout{gap:7px;grid-template-columns:29px minmax(0,1fr) auto;padding-inline:8px}.railreadout .rthumb{width:29px;height:29px}.railreadout .rtext strong{font-size:12.5px}.railreadout .rtext small{font-size:10px}.railreadout .rkm{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+.rail .railThumb,.rail .railThumb:before,.rail .railThumb svg{transition:none}.rail .railThumb.snap:before,.rail .railThumb.pulse:after,.railreadout.tick .rtext strong{animation:none}.rail .railThumb.snap:before{opacity:.65;transform:scale(.83)}
+}
 .node .dist{display:flex;flex-direction:column;line-height:1.3;align-items:flex-end}.node .dist small{margin-left:0}.node:before{left:96.5px}@media(max-width:915px){.node:before{left:91.5px}}@media(max-width:760px){.node{grid-template-columns:57px 12px minmax(0,1fr) 32px}.node:before{left:70.5px}}@media(max-width:370px){.node{grid-template-columns:53px 11px minmax(0,1fr) 30px}.node:before{left:64px}}
 
 </style>
@@ -415,6 +468,7 @@ function updateImages(source){
   archive=source;cached.clear();lazy.disconnect();$('detach').hidden=!source;
   $('archiveStatus').textContent=source?`本地 ZIP 已连接 · ${fmt(source.files.size)} 张匹配图片。`:'已切回随页图片。';
   search();
+  if(railView)renderRailPreview(false,true);
 }
 $('picStats').textContent=`本页内嵌 ${fmt(Object.keys(art).length)} 张缩略图，点详情图可放大。`;
 $('assets').onclick=()=>$('pics').showModal();
@@ -429,6 +483,7 @@ const preferred=['map:600001','5:11880','9:600101','gate:7','15:7','map:250001',
 const order=e=>{const i=preferred.indexOf(e.code);return i<0?preferred.length:i};
 entries.sort((a,b)=>order(a)-order(b));
 const mobile=matchMedia('(max-width:760px)');
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function positionKind(){(mobile.matches?$('search'):$('navigation')).append($('kindwrap'))}
 positionKind();
 function syncLabels(){
@@ -437,7 +492,7 @@ function syncLabels(){
   $('kindwrap').classList.toggle('applied',!!kind);$('filterwrap').classList.toggle('applied',!!filter);
 }
 mobile.addEventListener('change',()=>{positionKind();syncLabels()});
-let group='all',kind='',filter='',page=0,results=[],current=null,pairKind=null,stack=[],timer,offset=0;
+let group='all',kind='',filter='',page=0,results=[],current=null,pairKind=null,stack=[],timer,offset=0,railView=null,railDrag=null;
 const per=25;
 function activeKind(e){return e===results[0]&&e.alias.includes(pairKind)?pairKind:e.alias.includes(+kind)?+kind:e.kind}
 function idText(e){return e.kind==='map'?'mapId':e.kind===null?'gateId':e.kind===5?'musicId':'itemId'}
@@ -464,7 +519,127 @@ function mapSummary(r){
   const stops=r.reward.filter(t=>t.isChallengeMusic),total=r.isInfinity?r.reward.at(-1)?.distance:r.totalDistance;
   const position=t=>Math.max(0,Math.min(100,100*t.distance/(total||1)));
   const marks=r.reward.length>60?[]:r.reward.filter(t=>!t.isChallengeMusic&&t.distance>0&&t.distance<total);
-  return `<div class="route-info"><div class="railmeta"><span>${fmt(r.reward.length)} 个奖励节点</span>${stops.length?`<span class="stopkey">${stops.map(s=>s.distance).join(' / ')} km 挑战曲</span>`:`<span>${r.isInfinity?'按配置范围展示':'全程无挑战曲'}</span>`}</div><div class="rail" aria-hidden="true">${marks.map(t=>`<i style="left:${position(t)}%"></i>`).join('')}${stops.map(t=>`<i class="halt" style="left:${position(t)}%"></i>`).join('')}</div></div>`;
+  return `<div class="route-info"><div class="railmeta"><span>${fmt(r.reward.length)} 个奖励节点</span><div class="railctl"><button class="icon railprev" data-rail="-1" aria-label="上一个奖励节点" disabled>${svg('back')}</button><span class="railPosition" aria-hidden="true">0 / ${fmt(r.reward.length)}</span><button class="icon railnext" data-rail="1" aria-label="下一个奖励节点" disabled>${svg('next')}</button></div></div><div class="rail" role="group" aria-label="地图里程预览">${marks.map(t=>`<i style="left:${position(t)}%"></i>`).join('')}${stops.map(t=>`<i class="halt" style="left:${position(t)}%"></i>`).join('')}<button class="railThumb" id="railThumb" role="slider" aria-orientation="horizontal" aria-label="地图里程预览" aria-valuemin="0" aria-valuemax="${r.reward.length-1}" aria-valuenow="0" aria-valuetext="0 km"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="needle" cx="14" cy="14" r="10.5"/><circle class="needleWindow" cx="14" cy="14" r="6"/><path class="needleClock" d="M14 10.4V14l2.6 1.6"/></svg></button></div><div id="railReward" class="railreadout" aria-live="polite" aria-atomic="true"></div></div>`;
+}
+function railPreviewMarkup(){
+  const view=railView,reward=view.m.reward[view.index],item=catalog.get(rewardKey(reward))||{group:'other',kind:reward.itemkind,art:''};
+  const title=reward.itemkind===null?'万花筒之门':kinds[reward.itemkind]?.[0]||'奖励';
+  return `<div class="rthumb">${picture(item)}</div><div class="rtext"><strong id="railName">${esc(reward.itemname)}</strong><small><b class="rt" id="railType">${esc(title)}</b> · <span id="railCode">${esc(reward.itemkind===null?'gateId':reward.itemkind+' +')} ${esc(reward.itemid)}</span><span id="railStop"${reward.isChallengeMusic?'':' hidden'}> · <span class="stop">挑战曲</span></span></small></div><div class="rkm"><span id="railKm">${esc(reward.distance)}</span><small>km</small></div>`;
+}
+function renderRailPreview(animate=false,rebuild=false){
+  const box=$('railReward');if(!railView||!box)return;
+  const view=railView,reward=view.m.reward[view.index],itemKey=rewardKey(reward);
+  if(rebuild||box.dataset.item!==itemKey){
+    unobserve(box);box.innerHTML=railPreviewMarkup();box.dataset.item=itemKey;observe(box);
+  }else{
+    $('railName').textContent=reward.itemname;$('railType').textContent=reward.itemkind===null?'万花筒之门':kinds[reward.itemkind]?.[0]||'奖励';
+    $('railCode').textContent=`${reward.itemkind===null?'gateId':reward.itemkind+' +'} ${reward.itemid}`;$('railStop').hidden=!reward.isChallengeMusic;$('railKm').textContent=reward.distance;
+  }
+  if(animate){box.classList.remove('tick');void box.offsetWidth;box.classList.add('tick');clearTimeout(railView.tickTimer);railView.tickTimer=setTimeout(()=>box.classList.remove('tick'),150)}
+}
+function railSnapFx(){
+  const view=railView,thumb=view.thumb;clearTimeout(view.animTimer);
+  thumb.classList.remove('snap','pulse');void thumb.offsetWidth;thumb.classList.add('snap','pulse');
+  view.animTimer=setTimeout(()=>thumb.classList.remove('snap','pulse'),540);
+}
+function setupRail(m,startIndex=0){
+  if(railView?.settleTimer)clearTimeout(railView.settleTimer);
+  if(railView?.animation)railView.animation.cancel();
+  const thumb=$('railThumb'),rail=thumb.closest('.rail'),area=rail.closest('.route-info');
+  const last=m.reward.at(-1)?.distance??0,total=m.isInfinity?last:m.totalDistance,scale=total>0?total:1;
+  const positions=m.reward.map(r=>Math.max(0,Math.min(1,r.distance/scale)));
+  const previous=area.querySelector('[data-rail="-1"]'),next=area.querySelector('[data-rail="1"]'),counter=area.querySelector('.railPosition');
+  const clamp=i=>Math.max(0,Math.min(m.reward.length-1,i));
+  const nearest=t=>{let best=0,distance=Infinity;for(let i=0;i<positions.length;i++){const d=Math.abs(positions[i]-t);if(d<distance){distance=d;best=i}}return best};
+  railView={m,rail,thumb,positions,index:-1,point:0,snapped:false,animTimer:null,tickTimer:null,settleTimer:null,animation:null};
+  const currentPosition=()=>{
+    const box=rail.getBoundingClientRect(),thumbBox=thumb.getBoundingClientRect();
+    return (thumbBox.left+thumbBox.width/2-box.left)/Math.max(1,box.width);
+  };
+  const stopMotion=()=>{if(railView.animation){railView.animation.cancel();railView.animation=null}};
+  const backTo=(from,to,edge)=>{
+    if(reduceMotion.matches||typeof thumb.animate!=='function')return;
+    const width=rail.getBoundingClientRect().width||1,delta=(to-from)*width;
+    if(Math.abs(delta)<.2)return;
+    const direction=Math.sign(delta),cap=edge?2:6;
+    const overshoot=Math.min(cap,Math.max(edge?.8:3.2,Math.abs(delta)*.25));
+    const duration=440,baseEnd=.625,frames=[],steps=48;
+    for(let j=0;j<=steps;j++){
+      const u=j/steps,base=1-Math.pow(1-Math.min(u/baseEnd,1),3),q=Math.max(0,Math.min(1,(u-.25)/.75));
+      const pos=j===steps?to:from+(to-from)*base+direction*overshoot*Math.pow(Math.sin(Math.PI*q),2)/width;
+      frames.push({left:`${pos*100}%`,offset:u});
+    }
+    const animation=thumb.animate(frames,{duration,easing:'linear'});animation.id='railBack';railView.animation=animation;
+    const finish=()=>{if(railView.animation===animation)railView.animation=null};
+    animation.onfinish=finish;animation.oncancel=finish;
+  };
+  const show=(index,point,snapped,animate=true)=>{
+    index=clamp(index);const oldIndex=railView.index,wasSnapped=railView.snapped,changed=oldIndex!==index;
+    const shouldAnimate=animate&&snapped&&(!wasSnapped||changed);
+    let from=0;
+    if(shouldAnimate||!snapped){from=shouldAnimate?currentPosition():0;stopMotion()}
+    railView.index=index;railView.point=point;railView.snapped=snapped;
+    thumb.style.left=`${(snapped?positions[index]:point)*100}%`;
+    if(!snapped){clearTimeout(railView.animTimer);thumb.classList.remove('snap','pulse')}
+    thumb.classList.toggle('snapped',snapped);thumb.classList.toggle('onStop',!!m.reward[index].isChallengeMusic);
+    thumb.setAttribute('aria-valuenow',String(index));thumb.setAttribute('aria-valuetext',`${m.reward[index].distance} km，${m.reward[index].itemname}`);
+    previous.disabled=index===0;next.disabled=index===m.reward.length-1;counter.textContent=`${fmt(index+1)} / ${fmt(m.reward.length)}`;
+    if(changed)renderRailPreview(animate);
+    if(shouldAnimate){railSnapFx();backTo(from,positions[index],index===0||index===m.reward.length-1)}
+  };
+  const moveTo=index=>show(clamp(index),positions[clamp(index)],true,true);
+  thumb.addEventListener('pointerdown',ev=>{
+    if(ev.pointerType==='mouse'&&ev.button!==0)return;
+    clearTimeout(railView.settleTimer);
+    if(railView.animation){const current=currentPosition();stopMotion();thumb.style.left=`${current*100}%`;railView.point=current;railView.snapped=false}
+    ev.preventDefault();thumb.focus({preventScroll:true});
+    const box=thumb.getBoundingClientRect();railDrag={id:ev.pointerId,offset:ev.clientX-(box.left+box.width/2)};
+    clearTimeout(railView.animTimer);thumb.classList.remove('snap','pulse');thumb.classList.add('dragging');
+    try{thumb.setPointerCapture(ev.pointerId)}catch{}
+  });
+  const moveDrag=ev=>{
+    if(!railDrag||ev.pointerId!==railDrag.id)return;
+    ev.preventDefault();
+    const box=rail.getBoundingClientRect(),t=Math.max(0,Math.min(1,(ev.clientX-railDrag.offset-box.left)/Math.max(1,box.width)));
+    const index=nearest(t),magnet=mobile.matches?18:14;
+    show(index,t,false,true);
+    clearTimeout(railView.settleTimer);
+    if(Math.abs(positions[index]-t)*box.width<=magnet){
+      const view=railView;
+      view.settleTimer=setTimeout(()=>{
+        if(!railDrag||railView!==view||!thumb.isConnected)return;
+        const at=nearest(view.point);
+        if(Math.abs(positions[at]-view.point)*rail.getBoundingClientRect().width<=magnet)show(at,positions[at],true,true);
+      },90);
+    }
+  };
+  const endDrag=ev=>{
+    if(!railDrag||ev.pointerId!==railDrag.id)return;
+    clearTimeout(railView.settleTimer);
+    const id=ev.pointerId;railDrag=null;thumb.classList.remove('dragging');
+    try{if(thumb.hasPointerCapture(id))thumb.releasePointerCapture(id)}catch{}
+    const index=nearest(railView.point);show(index,positions[index],true,true);
+  };
+  thumb.addEventListener('pointermove',moveDrag);thumb.addEventListener('pointerup',endDrag);thumb.addEventListener('pointercancel',endDrag);
+  thumb.addEventListener('lostpointercapture',ev=>{if(railDrag&&ev.pointerId===railDrag.id)endDrag(ev)});
+  rail.addEventListener('click',ev=>{
+    if(ev.target.closest('.railThumb'))return;
+    const box=rail.getBoundingClientRect(),t=Math.max(0,Math.min(1,(ev.clientX-box.left)/Math.max(1,box.width)));
+    moveTo(nearest(t));
+  });
+  previous.addEventListener('click',()=>moveTo(railView.index-1));next.addEventListener('click',()=>moveTo(railView.index+1));
+  thumb.addEventListener('keydown',ev=>{
+    let target=railView.index;
+    if(ev.key==='ArrowLeft'||ev.key==='ArrowDown')target--;
+    else if(ev.key==='ArrowRight'||ev.key==='ArrowUp')target++;
+    else if(ev.key==='PageUp')target-=10;
+    else if(ev.key==='PageDown')target+=10;
+    else if(ev.key==='Home')target=0;
+    else if(ev.key==='End')target=m.reward.length-1;
+    else return;
+    ev.preventDefault();moveTo(target);
+  });
+  show(clamp(startIndex),positions[clamp(startIndex)],true,false);
 }
 function marker(group,title){const en={map:'MAP',song:'MUSIC',collect:'COLLECTION',scope:'KALEIDXSCOPE',other:'ITEM'}[group];return `${esc(title)}<i></i><span class="mono">${en}</span>`}
 function card(e){
@@ -617,7 +792,7 @@ function render(state=null){
 }
 function routeState(){
   if(!current||current.group!=='map'||!$('start'))return null;
-  return {preview:!$('rangebox').hidden,start:$('start').value,end:$('end').value,passed:Array.from($('rangebox').querySelectorAll('input:checked'),el=>Number(el.value)),word:$('within').value,type:$('targetType').value,offset};
+  return {preview:!$('rangebox').hidden,start:$('start').value,end:$('end').value,passed:Array.from($('rangebox').querySelectorAll('input:checked'),el=>Number(el.value)),word:$('within').value,type:$('targetType').value,offset,rail:railView?.index??0};
 }
 function plan(map,from,to,passed){
   const allow=/^\d+(?:\.\d{1,3})?$/;
@@ -650,6 +825,7 @@ function drawMap(m,state){
   $('range').onclick=()=>mode(true);$('allNodes').onclick=()=>mode(false);
   for(const el of $('detail').querySelectorAll('input,select'))el.oninput=()=>{offset=0;renderNodes()};
   mode(state?.preview??false,false);
+  setupRail(m,Number.isInteger(state?.rail)?state.rail:0);
 }
 function renderNodes(){
   unobserve($('nodes'));
