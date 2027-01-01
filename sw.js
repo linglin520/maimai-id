@@ -1,6 +1,6 @@
 // Only cache navigations to this directory's homepage. Never intercept announcements or other traffic.
 // On release, set this to the SHA-256 of index.html (shasum -a 256 index.html).
-const pageHash = 'c2ce8831f0d8aca9c393e6867ffb06bffad9b35c9dc78924077b00bddffd2515'
+const pageHash = 'abe7d2e0286911700f7ffbbe5442fa23c9aad05ab39b491f86c928f531648c17'
 const root = new URL(self.registration.scope)
 const index = new URL('index.html', root)
 const storage = 'maimai-id:home:' + root.pathname

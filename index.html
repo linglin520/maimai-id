@@ -2377,6 +2377,7 @@ PERFORMANCE OF THIS SOFTWARE.
 				s.sync
 			].filter((t) => t !== "").join(" "),
 			level,
+			ach,
 			valid,
 			error
 		};
@@ -2816,6 +2817,22 @@ PERFORMANCE OF THIS SOFTWARE.
 			[key]: value
 		}));
 		const line = scoreLine(entry.id, chart, model);
+		function enterAchievement(ach) {
+			const mode = /[.%]/.test(ach.normalize("NFKC")) ? "percent" : model.mode;
+			set({
+				...model,
+				mode,
+				ach
+			});
+		}
+		function changeFormat(mode) {
+			const ach = line.ach === null ? model.ach : mode === "raw" ? String(line.ach) : (line.ach / 1e4).toFixed(4);
+			set({
+				...model,
+				mode,
+				ach
+			});
+		}
 		const max = chart.maxNotes * 3;
 		const dupe = tracks?.some((t) => t.id === entry.id && t.level === line.level);
 		const options = (items) => [{
@@ -2844,11 +2861,7 @@ PERFORMANCE OF THIS SOFTWARE.
 							label: "原始值",
 							value: "raw"
 						}],
-						onChange: (mode) => set({
-							...model,
-							mode,
-							ach: ""
-						}),
+						onChange: changeFormat,
 						"aria-label": "达成率格式"
 					})]
 				}),
@@ -2858,9 +2871,9 @@ PERFORMANCE OF THIS SOFTWARE.
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_mantine_core.TextInput, {
 							label: model.mode === "percent" ? "达成率 (%)" : "达成率原始值",
 							placeholder: model.mode === "percent" ? "例如 100.5000" : "例如 1005000",
-							inputMode: model.mode === "percent" ? "decimal" : "numeric",
+							inputMode: "decimal",
 							value: model.ach,
-							onChange: (ev) => update("ach", ev.currentTarget.value)
+							onChange: (ev) => enterAchievement(ev.currentTarget.value)
 						}),
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_mantine_core.TextInput, {
 							label: "DX 分",
@@ -2913,7 +2926,9 @@ PERFORMANCE OF THIS SOFTWARE.
 				/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("p", {
 					className: "hint",
 					children: [
-						"100.5% 对应 1005000。满 DX 分为 ",
+						line.ach === null ? "例如 100.5000% 会转成 1005000。" : `指令中的达成率为 ${line.ach}。`,
+						"满 DX 分为",
+						" ",
 						fmt(max),
 						"，也可填 -1 到 -5 表示星级。"
 					]
